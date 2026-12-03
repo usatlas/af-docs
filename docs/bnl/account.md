@@ -63,7 +63,6 @@ Federated ID account.
 To start: connect to
  [https://useraccount.sdcc.bnl.gov/federated](https://useraccount.sdcc.bnl.gov/federated)
 
-
 You will first come to this authorization page:
 
 ![InitialSigninPage.png](InitialSigninPage.png?fileId=25551496#mimetype=image%2Fpng&hasPreview=true)
