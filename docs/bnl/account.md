@@ -61,7 +61,9 @@ Federated ID account.
 ### Apply for account
 
 To start: connect to
- [https://useraccount.sdcc.bnl.gov/federated](https://useraccount.sdcc.bnl.gov/federated)
+ [https://useraccount.sdcc.bnl.gov/](https://useraccount.sdcc.bnl.gov/)
+
+Select - Federated ID Request
 
 You will first come to this authorization page:
 
