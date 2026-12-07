@@ -42,11 +42,10 @@ and batch), Jupyter notebooks with a container images created for machine
 learning applications, and columnar reserearch tools ServiceX and Coffea. It
 provides about 4.5PB of Ceph storage for `/data`, approximately 6,300 CPU cores
 for batch jobs, with jobs flocking by default to about 11,000 job slots on MWT2
-worker nodes at UChicago. Each user starts with 5TB of storage in
-`$DATA` (which can be raised up to 10TB), and 100GB in your /home directory
-(`$HOME`). UChicago is available to all U.S. ATLAS members and their
-international collaborators. Authentication is provided with either your home
-institution or CERN identity.
+worker nodes at UChicago. Each user starts with 5TB of storage in `$DATA` (which
+can be raised up to 10TB), and 100GB in your /home directory (`$HOME`). UChicago
+is available to all U.S. ATLAS members and their international collaborators.
+Authentication is provided with either your home institution or CERN identity.
 
 ### Stanford Linear Accelerator Center (SLAC)
 
