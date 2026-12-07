@@ -10,8 +10,8 @@
 | Total GPUs      | 82      |
 
 Batch jobs can also flock to the
-[MWT2 worker nodes at UChicago](#mwt2-compute-flocking), which add 151 nodes
-and 11,376 job slots.
+[MWT2 worker nodes at UChicago](#mwt2-compute-flocking), which add 151 nodes and
+11,376 job slots.
 
 ## Interactive Nodes
 
