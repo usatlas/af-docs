@@ -27,7 +27,7 @@ It is supported with the help of the
 ### University of Chicago (UChicago)
 
 <!--
-The CPU core and MWT2 job slot counts below come from
+The storage, CPU core and MWT2 job slot counts below come from
 docs/uchicago/hardware.md; see the comment at the top of that page for how to
 update them.
 -->
@@ -40,12 +40,13 @@ the two DOE funded analysis facilities at SLAC and BNL.
 This facility offers 3 modes of access: Traditional Tier-3 (interactive login
 and batch), Jupyter notebooks with a container images created for machine
 learning applications, and columnar reserearch tools ServiceX and Coffea. It
-provides 1PB of local disk storage, approximately 8,600 CPU cores on its compute
-workers, with jobs flocking by default to about 11,000 job slots on MWT2 worker
-nodes at UChicago. Each user starts with 5TB of storage in `$DATA` (which can be
-raised up to 10TB), and 100GB in your /home directory (`$HOME`). UChicago is
-available to all U.S. ATLAS members and their international collaborators.
-Authentication is provided with either your home institution or CERN identity.
+provides about 4.5PB of Ceph storage for `/data`, approximately 8,600 CPU cores
+on its compute workers, with jobs flocking by default to about 11,000 job slots
+on MWT2 worker nodes at UChicago. Each user starts with 5TB of storage in
+`$DATA` (which can be raised up to 10TB), and 100GB in your /home directory
+(`$HOME`). UChicago is available to all U.S. ATLAS members and their
+international collaborators. Authentication is provided with either your home
+institution or CERN identity.
 
 ### Stanford Linear Accelerator Center (SLAC)
 
