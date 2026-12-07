@@ -211,10 +211,10 @@ land on the Tier-2, add the following to your submit file:
 +ALLOW_MWT2=False
 ```
 
-| Flag                         | Pool                                | Notes                                                                                        |
-| ---------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------- |
-| `+ALLOW_MWT2=True` (default) | MWT2 worker nodes at UChicago       | `/home` and `/data` are hot-mounted through `autofs` when accessed, 6GB RAM per core or less |
-| `+ALLOW_MWT2=False`          | Analysis Facility worker nodes only | Job will not flock to the Tier-2                                                             |
+| Flag                         | Pool                                | Notes                                                                                                                           |
+| ---------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `+ALLOW_MWT2=True` (default) | MWT2 worker nodes at UChicago       | `/home` and `/data` are hot-mounted through `autofs` when accessed, 2.4 to 4.0 GB RAM per core (about 3 GB per core on average) |
+| `+ALLOW_MWT2=False`          | Analysis Facility worker nodes only | Job will not flock to the Tier-2                                                                                                |
 
 ## Submitting multiple jobs
 
