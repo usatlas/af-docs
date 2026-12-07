@@ -9,6 +9,10 @@
 | Total memory    | ~39 TiB |
 | Total GPUs      | 82      |
 
+Batch jobs can also flock to the
+[MWT2 worker nodes at UChicago](#mwt2-compute-flocking), which add 151 nodes
+and 11,376 job slots.
+
 ## Interactive Nodes
 
 | Access Protocol  | Number of Nodes |
@@ -22,6 +26,23 @@
 | ------ | ---------------- | -------------- | ---------------------------------------------------------------------------------------- |
 | long   | 1520             | 168 Hours      | The long queue jobs run on the hyperconverged nodes                                      |
 | short  | 1280             | 4 Hours        | The short queue jobs can run on both the fast compute nodes and the hyperconverged nodes |
+
+## MWT2 Compute (flocking)
+
+By default, HTCondor jobs submitted at the AF can also run on MidWest Tier-2
+(MWT2) worker nodes at UChicago. See
+[Flocking to the MidWest Tier-2](batch.md#flocking-to-the-midwest-tier-2) for
+how to opt out.
+
+| Processor                       | Number of Nodes | Job Slots Per Node | Total Job Slots | Memory Per Node | Memory Per Slot       |
+| ------------------------------- | --------------- | ------------------ | --------------- | --------------- | --------------------- |
+| Intel Xeon Gold 6148 @ 2.40 GHz | 19              | 80                 | 1,520           | 192 GB          | 2.40 GB               |
+| Intel Xeon Gold 6242 @ 2.80 GHz | 8               | 64                 | 512             | 192 GB          | 3.00 GB               |
+| AMD EPYC 7402 24-Core           | 44              | 96                 | 4,224           | 256 GB          | 2.67 GB               |
+| AMD EPYC 7302 16-Core           | 80              | 64                 | 5,120           | 256 GB          | 4.00 GB               |
+| **Total**                       | **151**         |                    | **11,376**      | **36,928 GB**   | **3.25 GB** (average) |
+
+Job slots are hyperthreaded cores.
 
 ## Storage Spaces
 

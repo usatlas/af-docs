@@ -199,8 +199,9 @@ release it (check HTCondor commands).
 ### Flocking to the MidWest Tier-2
 
 By default, jobs submitted at UChicago may flock to the MidWest Tier-2 (MWT2)
-worker nodes located at UChicago. Flocking is only to these UChicago-hosted MWT2
-workers; jobs are not sent to MWT2 workers at other sites. `/home` and `/data`
+worker nodes located at UChicago: 151 nodes with 11,376 job slots in total (see
+[Hardware](hardware.md#mwt2-compute-flocking)). Flocking is only to these
+UChicago-hosted MWT2 workers; jobs are not sent to MWT2 workers at other sites. `/home` and `/data`
 are mounted on these workers (hot-mounted through `autofs` when accessed), so
 most jobs run there without any changes.
 
@@ -227,7 +228,7 @@ land on the Tier-2, add the following to your submit file:
     ```
 
     Jobs that ask for more memory per core (up to 4 GB) can still flock, but only
-    about half of the Tier-2 cores can run them, so they may wait longer.
+    5,120 of the 11,376 Tier-2 job slots can run them, so they may wait longer.
 
 ## Submitting multiple jobs
 
