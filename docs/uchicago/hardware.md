@@ -106,28 +106,28 @@ Job slots are hyperthreaded cores.
 
 ## Storage Spaces
 
-| Storage    | Type                 | Capacity                                                          | Default Quota | Notes                                                                                                                                                                                                                               |
-| ---------- | -------------------- | ----------------------------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/data`    | Ceph Filesystem      | 4.5PB                                                             | 5TB           | Storage provided by the batch worker nodes. Two types of disks: spinning disks in the general compute nodes form the regular pool (in production), NVMe disks from the fast compute nodes form the fast pool (to be configured) |
-| `/cold`    | Ceph Filesystem      | 4.5PB                                                             | 0TB           | Cold storage for parking data that needs to be kept around that cannot be placed in an RSE                                                                                                                                          |
-| `/home`    | NFS filesystem       | 19TB                                                              | 100GB         |                                                                                                                                                                                                                                     |
-| `/scratch` | SSD Local Filesystem | 2TB on the general compute nodes, 6TB on the fast compute nodes | N/A           |                                                                                                                                                                                                                                     |
+| Storage    | Type                 | Capacity                                                        | Default Quota | Notes                                                                                                                                                                                                                           |
+| ---------- | -------------------- | --------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/data`    | Ceph Filesystem      | 4.5PB                                                           | 5TB           | Storage provided by the batch worker nodes. Two types of disks: spinning disks in the general compute nodes form the regular pool (in production), NVMe disks from the fast compute nodes form the fast pool (to be configured) |
+| `/cold`    | Ceph Filesystem      | 4.5PB                                                           | 0TB           | Cold storage for parking data that needs to be kept around that cannot be placed in an RSE                                                                                                                                      |
+| `/home`    | NFS filesystem       | 19TB                                                            | 100GB         |                                                                                                                                                                                                                                 |
+| `/scratch` | SSD Local Filesystem | 2TB on the general compute nodes, 6TB on the fast compute nodes | N/A           |                                                                                                                                                                                                                                 |
 
 ## Hardware Specifications
 
 ### Node Breakdown
 
-| Node Type                          | Number of Nodes | Total Cores | Total Memory |
-| ---------------------------------- | --------------- | ----------- | ------------ |
-| Compute workers: general compute   | 19              | 1,824       | 9.3 TiB      |
-| Compute workers: fast compute      | 16              | 1,792       | 5.9 TiB      |
-| Compute workers: legacy compute    | 75              | 2,980       | 9.1 TiB      |
-| Compute workers: high-density      | 4               | 2,048       | 8.9 TiB      |
-| GPU workers                        | 7               | 544         | 2.4 TiB      |
-| Login nodes                        | 8               | 768         | 2.0 TiB      |
-| Service/storage nodes              | 7               | 320         | 0.8 TiB      |
-| Head/management nodes              | 4               | 120         | 0.3 TiB      |
-| XCache node                        | 1               | 48          | 187 GiB      |
+| Node Type                        | Number of Nodes | Total Cores | Total Memory |
+| -------------------------------- | --------------- | ----------- | ------------ |
+| Compute workers: general compute | 19              | 1,824       | 9.3 TiB      |
+| Compute workers: fast compute    | 16              | 1,792       | 5.9 TiB      |
+| Compute workers: legacy compute  | 75              | 2,980       | 9.1 TiB      |
+| Compute workers: high-density    | 4               | 2,048       | 8.9 TiB      |
+| GPU workers                      | 7               | 544         | 2.4 TiB      |
+| Login nodes                      | 8               | 768         | 2.0 TiB      |
+| Service/storage nodes            | 7               | 320         | 0.8 TiB      |
+| Head/management nodes            | 4               | 120         | 0.3 TiB      |
+| XCache node                      | 1               | 48          | 187 GiB      |
 
 ### XCache Node
 
