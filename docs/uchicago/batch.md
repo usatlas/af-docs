@@ -211,10 +211,23 @@ land on the Tier-2, add the following to your submit file:
 +ALLOW_MWT2=False
 ```
 
-| Flag                         | Pool                                | Notes                                                                                                                           |
-| ---------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `+ALLOW_MWT2=True` (default) | MWT2 worker nodes at UChicago       | `/home` and `/data` are hot-mounted through `autofs` when accessed, 2.4 to 4.0 GB RAM per core (about 3 GB per core on average) |
-| `+ALLOW_MWT2=False`          | Analysis Facility worker nodes only | Job will not flock to the Tier-2                                                                                                |
+| Flag                         | Pool                                | Notes                                                              |
+| ---------------------------- | ----------------------------------- | ------------------------------------------------------------------ |
+| `+ALLOW_MWT2=True` (default) | MWT2 worker nodes at UChicago       | `/home` and `/data` are hot-mounted through `autofs` when accessed |
+| `+ALLOW_MWT2=False`          | Analysis Facility worker nodes only | Job will not flock to the Tier-2                                   |
+
+!!! tip "Request memory that fits on the Tier-2"
+
+    MWT2 worker nodes at UChicago have between 2.4 GB and 4 GB of RAM per core.
+    Requesting 2.4 GB or less per core lets your job run on any of them:
+
+    ```bash
+    request_cpus   = 1
+    request_memory = 2400M
+    ```
+
+    Jobs that ask for more memory per core (up to 4 GB) can still flock, but only
+    about half of the Tier-2 cores can run them, so they may wait longer.
 
 ## Submitting multiple jobs
 
