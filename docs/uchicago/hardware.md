@@ -24,6 +24,10 @@ Compute node groups map to Kubernetes nodes as: general compute = c001-c019
 (label role=hyperconverged), fast compute = c020-c035 (role=fastcompute),
 legacy compute = c036-c110 (model=r630), high-density = c111-c114
 (model=ads). The gpu queue runs on the node with the workers-gpu pod.
+Max cores per job and memory per core in that table are what HTCondor gives
+each job slot, not the node's raw hardware: TotalSlotCpus and
+TotalSlotMemory / TotalSlotCpus from
+  condor_status -af Machine TotalSlotCpus TotalSlotMemory | sort -u
 
 The node type is the first letter of the node name (c = compute, g = GPU,
 login, s = service/storage, head, xcache). For the GPU tables:
@@ -80,12 +84,12 @@ The batch queues run on four groups of compute nodes. You don't choose a group
 directly: HTCondor places your job based on the queue and the resources you
 request.
 
-| Group                | Nodes | Cores per node | Memory per node | Used mostly by | What's different                                  |
-| -------------------- | ----- | -------------- | --------------- | -------------- | ------------------------------------------------- |
-| General compute      | 19    | 96             | ~500 GiB        | long queue     | 2TB local `/scratch`                              |
-| Fast compute         | 16    | 112            | ~375 GiB        | short queue    | Fast NVMe disks; 6TB local `/scratch`             |
-| Legacy compute       | 75    | 40             | ~125 GiB        | long queue     | Oldest servers; the largest group by node count   |
-| High-density compute | 4     | 512            | ~2.2 TiB        | long queue     | Very large nodes, shared out as 32-core job slots |
+| Group                | Nodes | Max cores per job | Memory per core | Used mostly by | What's different                                       |
+| -------------------- | ----- | ----------------- | --------------- | -------------- | ------------------------------------------------------ |
+| General compute      | 19    | 80                | ~3.2 GB         | long queue     | 2TB local `/scratch`                                   |
+| Fast compute         | 16    | 80                | ~3.0 GB         | short queue    | Fast NVMe disks; 6TB local `/scratch`                  |
+| Legacy compute       | 75    | 36                | ~2.5 GB         | long queue     | Oldest servers; the largest group by node count        |
+| High-density compute | 4     | 32                | ~4.0 GB         | long queue     | Very large nodes, shared out as many 32-core job slots |
 
 ## MWT2 Compute (flocking)
 
