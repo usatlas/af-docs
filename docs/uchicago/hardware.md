@@ -25,7 +25,16 @@ login, s = service/storage, head, xcache). For the GPU tables:
 
   kubectl get nodes -l nvidia.com/gpu.product -L nvidia.com/gpu.product,nvidia.com/gpu.count
 
-The queue capacities under Batch Compute come from HTCondor, not Kubernetes.
+The queue capacities under Batch Compute come from the HTCondor worker pods,
+which run as fixed-size deployments in the htcondor namespace (no autoscaling).
+Capacity of a queue = sum over its deployments of replicas x cores per pod:
+
+  kubectl get deploy -n htcondor
+  condor_status -af Machine PARTITION TotalSlotCpus | sort -u   (on a login node)
+
+The first gives replicas per workers-* deployment; the second gives each
+worker's partition (long/short) and cores per pod. Count configured replicas,
+not only the pods advertising at the moment, since some may be down.
 
 The MWT2 Compute table comes from the MWT2 capacity inventory (MWT2_UC rows
 that have nodes in service), maintained by the MWT2 admins.
@@ -54,10 +63,10 @@ Batch jobs can also flock to the
 
 ## Batch Compute (HTCondor)
 
-| Queues | Capacity (cores) | Walltime Limit | Notes                                                                                    |
-| ------ | ---------------- | -------------- | ---------------------------------------------------------------------------------------- |
-| long   | 1520             | 168 Hours      | The long queue jobs run on the hyperconverged nodes                                      |
-| short  | 1280             | 4 Hours        | The short queue jobs can run on both the fast compute nodes and the hyperconverged nodes |
+| Queues | Capacity (cores) | Walltime Limit | Notes                                                              |
+| ------ | ---------------- | -------------- | ------------------------------------------------------------------ |
+| long   | 5,140            | 168 Hours      | Default queue                                                      |
+| short  | 1,160            | 4 Hours        | Request with `+queue="short"`; only runs jobs shorter than 4 hours |
 
 ## MWT2 Compute (flocking)
 

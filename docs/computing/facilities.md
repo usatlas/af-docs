@@ -40,9 +40,9 @@ the two DOE funded analysis facilities at SLAC and BNL.
 This facility offers 3 modes of access: Traditional Tier-3 (interactive login
 and batch), Jupyter notebooks with a container images created for machine
 learning applications, and columnar reserearch tools ServiceX and Coffea. It
-provides about 4.5PB of Ceph storage for `/data`, approximately 8,600 CPU cores
-on its compute workers, with jobs flocking by default to about 11,000 job slots
-on MWT2 worker nodes at UChicago. Each user starts with 5TB of storage in
+provides about 4.5PB of Ceph storage for `/data`, approximately 6,300 CPU cores
+for batch jobs, with jobs flocking by default to about 11,000 job slots on MWT2
+worker nodes at UChicago. Each user starts with 5TB of storage in
 `$DATA` (which can be raised up to 10TB), and 100GB in your /home directory
 (`$HOME`). UChicago is available to all U.S. ATLAS members and their
 international collaborators. Authentication is provided with either your home
