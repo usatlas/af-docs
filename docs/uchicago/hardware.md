@@ -20,6 +20,11 @@ tables). They come from the Kubernetes node list of the AF cluster:
       print(f"{k}: {nodes} nodes, {cores} cores, {mem / 2**40:.1f} TiB, {gpus} GPUs")
   '
 
+Compute node groups map to Kubernetes nodes as: storage + compute = c001-c019
+(label role=hyperconverged), fast compute = c020-c035 (role=fastcompute),
+standard compute = c036-c110 (model=r630), high-density = c111-c114
+(model=ads). The gpu queue runs on the node with the workers-gpu pod.
+
 The node type is the first letter of the node name (c = compute, g = GPU,
 login, s = service/storage, head, xcache). For the GPU tables:
 
@@ -63,10 +68,24 @@ Batch jobs can also flock to the
 
 ## Batch Compute (HTCondor)
 
-| Queues | Capacity (cores) | Walltime Limit | Notes                                                              |
-| ------ | ---------------- | -------------- | ------------------------------------------------------------------ |
-| long   | 5,140            | 168 Hours      | Default queue                                                      |
-| short  | 1,160            | 4 Hours        | Request with `+queue="short"`; only runs jobs shorter than 4 hours |
+| Queues | Capacity (cores) | Walltime Limit | Notes                                                                           |
+| ------ | ---------------- | -------------- | ------------------------------------------------------------------------------- |
+| long   | 5,140            | 168 Hours      | Default queue                                                                   |
+| short  | 1,160            | 4 Hours        | Request with `+queue="short"`; only runs jobs shorter than 4 hours              |
+| gpu    | 10               | 168 Hours      | Used when you set `request_gpus = 1` or more; 8 NVIDIA GeForce RTX 2080 Ti GPUs |
+
+### Compute node groups
+
+The batch queues run on four groups of compute nodes. You don't choose a group
+directly: HTCondor places your job based on the queue and the resources you
+request.
+
+| Group                | Nodes | Cores per node | Memory per node | Used mostly by | What's different                                         |
+| -------------------- | ----- | -------------- | --------------- | -------------- | -------------------------------------------------------- |
+| Storage + compute    | 19    | 96             | ~500 GiB        | long queue     | Also hold the disks behind `/data`; 2TB local `/scratch` |
+| Fast compute         | 16    | 112            | ~375 GiB        | short queue    | Fast NVMe disks; 6TB local `/scratch`                    |
+| Standard compute     | 75    | 40             | ~125 GiB        | long queue     | Older servers; the largest group by node count           |
+| High-density compute | 4     | 512            | ~2.2 TiB        | long queue     | Very large nodes, shared out as 32-core job slots        |
 
 ## MWT2 Compute (flocking)
 
@@ -89,23 +108,26 @@ Job slots are hyperthreaded cores.
 
 | Storage    | Type                 | Capacity                                                       | Default Quota | Notes                                                                                                                                                                                                                        |
 | ---------- | -------------------- | -------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/data`    | Ceph Filesystem      | 4.5PB                                                          | 5TB           | Storage provided by the batch worker nodes. Two types of disks: spinning disks from hyperconverged nodes form the regular pool (in production), NVMe disks from the fast compute nodes form the fast pool (to be configured) |
+| `/data`    | Ceph Filesystem      | 4.5PB                                                          | 5TB           | Storage provided by the batch worker nodes. Two types of disks: spinning disks from the storage + compute nodes form the regular pool (in production), NVMe disks from the fast compute nodes form the fast pool (to be configured) |
 | `/cold`    | Ceph Filesystem      | 4.5PB                                                          | 0TB           | Cold storage for parking data that needs to be kept around that cannot be placed in an RSE                                                                                                                                   |
 | `/home`    | NFS filesystem       | 19TB                                                           | 100GB         |                                                                                                                                                                                                                              |
-| `/scratch` | SSD Local Filesystem | 2TB on the hyperconverged nodes, 6TB on the fast compute nodes | N/A           |                                                                                                                                                                                                                              |
+| `/scratch` | SSD Local Filesystem | 2TB on the storage + compute nodes, 6TB on the fast compute nodes | N/A           |                                                                                                                                                                                                                              |
 
 ## Hardware Specifications
 
 ### Node Breakdown
 
-| Node Type             | Number of Nodes | Total Cores | Total Memory |
-| --------------------- | --------------- | ----------- | ------------ |
-| Compute workers       | 114             | 8,644       | 33.2 TiB     |
-| GPU workers           | 7               | 544         | 2.4 TiB      |
-| Login nodes           | 8               | 768         | 2.0 TiB      |
-| Service/storage nodes | 7               | 320         | 0.8 TiB      |
-| Head/management nodes | 4               | 120         | 0.3 TiB      |
-| XCache node           | 1               | 48          | 187 GiB      |
+| Node Type                          | Number of Nodes | Total Cores | Total Memory |
+| ---------------------------------- | --------------- | ----------- | ------------ |
+| Compute workers: storage + compute | 19              | 1,824       | 9.3 TiB      |
+| Compute workers: fast compute      | 16              | 1,792       | 5.9 TiB      |
+| Compute workers: standard compute  | 75              | 2,980       | 9.1 TiB      |
+| Compute workers: high-density      | 4               | 2,048       | 8.9 TiB      |
+| GPU workers                        | 7               | 544         | 2.4 TiB      |
+| Login nodes                        | 8               | 768         | 2.0 TiB      |
+| Service/storage nodes              | 7               | 320         | 0.8 TiB      |
+| Head/management nodes              | 4               | 120         | 0.3 TiB      |
+| XCache node                        | 1               | 48          | 187 GiB      |
 
 ### XCache Node
 

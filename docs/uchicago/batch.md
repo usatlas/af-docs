@@ -167,11 +167,15 @@ universe — the parallel universe is not needed for single-node multi-core jobs
 request_cpus = 16
 ```
 
-If GPU nodes are available in the pool, request them with:
+To use a GPU, request one in your submit file:
 
 ```
 request_gpus = 1
 ```
+
+Jobs that request one or more GPUs go to the GPU queue, which has NVIDIA GeForce
+RTX 2080 Ti GPUs and the same 168 hour walltime limit as the long queue. See
+[Hardware](hardware.md#batch-compute-htcondor) for its capacity.
 
 ### Short and long queues
 
