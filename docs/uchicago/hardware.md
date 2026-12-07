@@ -91,6 +91,16 @@ request.
 | Legacy compute       | 75    | 36                | ~2.5 GB         | long queue     | Oldest servers; the largest group by node count        |
 | High-density compute | 4     | 32                | ~4.0 GB         | long queue     | Very large nodes, shared out as many 32-core job slots |
 
+!!! tip "Fit your job anywhere"
+
+    Request 2.4 GB of memory per core or less and your job can run on any of
+    these groups, and on the [MWT2 worker nodes](#mwt2-compute-flocking) too:
+
+    ```bash
+    request_cpus   = 1
+    request_memory = 2400M
+    ```
+
 ## MWT2 Compute (flocking)
 
 By default, HTCondor jobs submitted at the AF can also run on MidWest Tier-2
