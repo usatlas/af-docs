@@ -2,12 +2,44 @@
 
 ## Cluster Summary
 
+<!--
+How to update the AF numbers on this page (Cluster Summary, Node Breakdown, GPU
+tables). They come from the Kubernetes node list of the AF cluster:
+
+  kubectl config use-context af
+  kubectl get nodes -o json | python3 -c '
+  import json, sys, collections
+  types = {"c": "Compute", "g": "GPU", "l": "Login", "s": "Service/storage", "h": "Head", "x": "XCache"}
+  t = collections.defaultdict(lambda: [0, 0, 0, 0])
+  for n in json.load(sys.stdin)["items"]:
+      cap = n["status"]["capacity"]
+      row = (1, int(cap["cpu"]), int(cap["memory"].rstrip("Ki")) * 1024, int(cap.get("nvidia.com/gpu", 0)))
+      for k in (types[n["metadata"]["name"][0]], "Total"):
+          t[k] = [a + b for a, b in zip(t[k], row)]
+  for k, (nodes, cores, mem, gpus) in t.items():
+      print(f"{k}: {nodes} nodes, {cores} cores, {mem / 2**40:.1f} TiB, {gpus} GPUs")
+  '
+
+The node type is the first letter of the node name (c = compute, g = GPU,
+login, s = service/storage, head, xcache). For the GPU tables:
+
+  kubectl get nodes -l nvidia.com/gpu.product -L nvidia.com/gpu.product,nvidia.com/gpu.count
+
+The queue capacities under Batch Compute come from HTCondor, not Kubernetes.
+
+The MWT2 Compute table comes from the MWT2 capacity inventory (MWT2_UC rows
+that have nodes in service), maintained by the MWT2 admins.
+
+When these numbers change, also check docs/uchicago/batch.md (flocking section)
+and docs/computing/facilities.md (UChicago overview).
+-->
+
 | Metric          | Value   |
 | --------------- | ------- |
-| Total nodes     | 142     |
-| Total CPU cores | 10,372  |
+| Total nodes     | 141     |
+| Total CPU cores | 10,444  |
 | Total memory    | ~39 TiB |
-| Total GPUs      | 82      |
+| Total GPUs      | 74      |
 
 Batch jobs can also flock to the
 [MWT2 worker nodes at UChicago](#mwt2-compute-flocking), which add 151 nodes and
@@ -60,8 +92,8 @@ Job slots are hyperthreaded cores.
 | Node Type             | Number of Nodes | Total Cores | Total Memory |
 | --------------------- | --------------- | ----------- | ------------ |
 | Compute workers       | 114             | 8,644       | 33.2 TiB     |
-| GPU workers           | 8               | 568         | 2.5 TiB      |
-| Login nodes           | 8               | 672         | 2.0 TiB      |
+| GPU workers           | 7               | 544         | 2.4 TiB      |
+| Login nodes           | 8               | 768         | 2.0 TiB      |
 | Service/storage nodes | 7               | 320         | 0.8 TiB      |
 | Head/management nodes | 4               | 120         | 0.3 TiB      |
 | XCache node           | 1               | 48          | 187 GiB      |
@@ -79,19 +111,17 @@ Job slots are hyperthreaded cores.
 | g001 | NVIDIA A100 SXM4 40GB      | 28 MIG slices    | 4 physical A100s partitioned as 1g.5gb each |
 | g002 | NVIDIA A100 SXM4 40GB      | 4                | Full (non-MIG) GPUs                         |
 | g003 | NVIDIA GeForce RTX 2080 Ti | 8                |                                             |
-| g004 | NVIDIA GeForce GTX 1080 Ti | 8                |                                             |
 | g005 | Tesla V100 PCIE 16GB       | 4                |                                             |
 | g006 | NVIDIA GeForce RTX 2080 Ti | 8                |                                             |
 | g007 | NVIDIA GeForce RTX 2080 Ti | 8                |                                             |
-| g008 | NVIDIA H200 NVL            | 14 MIG slices    | Partitioned as 1g.16gb each                 |
+| g008 | NVIDIA H200 NVL            | 14 MIG slices    | Partitioned as 1g.18gb each                 |
 
 #### GPU Summary by Model
 
 | GPU Model                          | Count | Notes                     |
 | ---------------------------------- | ----- | ------------------------- |
 | NVIDIA A100 SXM4 40GB (MIG slices) | 28    | g001 — 1g.5gb MIG slices  |
-| NVIDIA H200 NVL (MIG slices)       | 14    | g008 — 1g.16gb MIG slices |
+| NVIDIA H200 NVL (MIG slices)       | 14    | g008 — 1g.18gb MIG slices |
 | NVIDIA GeForce RTX 2080 Ti         | 24    | g003, g006, g007          |
-| NVIDIA GeForce GTX 1080 Ti         | 8     | g004                      |
 | NVIDIA A100 SXM4 40GB (full)       | 4     | g002                      |
 | Tesla V100 PCIE 16GB               | 4     | g005                      |
