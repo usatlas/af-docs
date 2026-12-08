@@ -167,11 +167,15 @@ universe — the parallel universe is not needed for single-node multi-core jobs
 request_cpus = 16
 ```
 
-If GPU nodes are available in the pool, request them with:
+To use a GPU, request one in your submit file:
 
 ```
 request_gpus = 1
 ```
+
+Jobs that request one or more GPUs go to the GPU queue, which has NVIDIA GeForce
+RTX 2080 Ti GPUs and the same 168 hour walltime limit as the long queue. See
+[Hardware](hardware.md#batch-compute-htcondor) for its capacity.
 
 ### Short and long queues
 
@@ -196,16 +200,39 @@ release it (check HTCondor commands).
     the available resources, specially to let the long queue available for long
     jobs.
 
-### Submitting to other site queues
+### Flocking to the MidWest Tier-2
 
-Jobs can be flocked out to multiple compute sites. This generally can be
-controlled or configured by an additional flag in the job submit file. We cannot
-guarantee that some mounts like `/home` and `/data` will be accessible to nodes
-in other queues, see notes in the below table.
+By default, jobs submitted at UChicago may flock to the MidWest Tier-2 (MWT2)
+worker nodes located at UChicago: 151 nodes with 11,376 job slots in total (see
+[Hardware](hardware.md#mwt2-compute-flocking)). Flocking is only to these
+UChicago-hosted MWT2 workers; jobs are not sent to MWT2 workers at other sites.
+`/home` and `/data` are mounted on these workers (hot-mounted through `autofs`
+when accessed), so most jobs run there without any changes.
 
-| Flag               | Pool                          | Notes                                                                                        |
-| ------------------ | ----------------------------- | -------------------------------------------------------------------------------------------- |
-| `+ALLOW_MWT2=True` | MidWest Tier-2 Overflow queue | `/home` and `/data` are hot-mounted through `autofs` when accessed, 6GB RAM per core or less |
+If you need your job to stay on the Analysis Facility worker nodes and never
+land on the Tier-2, add the following to your submit file:
+
+```bash
++ALLOW_MWT2=False
+```
+
+| Flag                         | Pool                                | Notes                                                              |
+| ---------------------------- | ----------------------------------- | ------------------------------------------------------------------ |
+| `+ALLOW_MWT2=True` (default) | MWT2 worker nodes at UChicago       | `/home` and `/data` are hot-mounted through `autofs` when accessed |
+| `+ALLOW_MWT2=False`          | Analysis Facility worker nodes only | Job will not flock to the Tier-2                                   |
+
+!!! tip "Request memory that fits on the Tier-2"
+
+    MWT2 worker nodes at UChicago have between 2.4 GB and 4 GB of RAM per core.
+    Requesting 2.4 GB or less per core lets your job run on any of them:
+
+    ```bash
+    request_cpus   = 1
+    request_memory = 2400M
+    ```
+
+    Jobs that ask for more memory per core (up to 4 GB) can still flock, but only
+    5,120 of the 11,376 Tier-2 job slots can run them, so they may wait longer.
 
 ## Submitting multiple jobs
 

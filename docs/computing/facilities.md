@@ -26,6 +26,12 @@ It is supported with the help of the
 
 ### University of Chicago (UChicago)
 
+<!--
+The storage, CPU core and MWT2 job slot counts below come from
+docs/uchicago/hardware.md; see the comment at the top of that page for how to
+update them.
+-->
+
 The ATLAS Analysis Facility at UChicago offers users a mix of traditional batch
 computing alongside forward-looking technologies like Kubernetes, Jupyter and
 Dask. The facility is funded by the NSF and co-located with MWT2, complementing
@@ -34,12 +40,12 @@ the two DOE funded analysis facilities at SLAC and BNL.
 This facility offers 3 modes of access: Traditional Tier-3 (interactive login
 and batch), Jupyter notebooks with a container images created for machine
 learning applications, and columnar reserearch tools ServiceX and Coffea. It
-provides 1PB of local disk storage, approximately 2800 CPU cores with potential
-flocking to MWT2 cores for "portable" jobs. Each user starts with 5TB of storage
-in `$DATA` (which can be raised up to 10TB), and 100GB in your /home directory
-(`$HOME`). UChicago is available to all U.S. ATLAS members and their
-international collaborators. Authentication is provided with either your home
-institution or CERN identity.
+provides about 4.5PB of Ceph storage for `/data`, approximately 6,300 CPU cores
+for batch jobs, with jobs flocking by default to about 11,000 job slots on MWT2
+worker nodes at UChicago. Each user starts with 5TB of storage in `$DATA` (which
+can be raised up to 10TB), and 100GB in your /home directory (`$HOME`). UChicago
+is available to all U.S. ATLAS members and their international collaborators.
+Authentication is provided with either your home institution or CERN identity.
 
 ### Stanford Linear Accelerator Center (SLAC)
 
