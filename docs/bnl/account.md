@@ -61,14 +61,16 @@ Federated ID account.
 ### Apply for account
 
 To start: connect to
- [https://jupyter-fedid.sdcc.bnl.gov](https://jupyter-fedid.sdcc.bnl.gov/)
+ [https://useraccount.sdcc.bnl.gov/](https://useraccount.sdcc.bnl.gov/)
+
+Select - Federated ID Request
 
 You will first come to this authorization page:
 
 ![InitialSigninPage.png](InitialSigninPage.png?fileId=25551496#mimetype=image%2Fpng&hasPreview=true)
 
 If you already have an SDCC account, you can use it to log in by entering
-username/password on the left side of this page.
+username/password on the left side of this page (NB: MFA will be required here).
 
 To use your CERN login, select the CERN button on the right. This will send you
 to a CERN login page (NB: MFA will be required at that point).
@@ -77,20 +79,14 @@ Once you have successfully logged in, you will be directed to an account
 registration page. On this page, all fields are required, in particular the
 ORCID as shown below.
 
-![ORCID.png](ORCID.png?fileId=25551506#mimetype=image%2Fpng&hasPreview=true)
-
-If you have an existing SDCC Account, please select the "Yes" button and enter
-your SDCC username. This will help us map your federated login to this existing
-account.
-
-![SDCCAccountQuestion.png](SDCCAccountQuestion.png?fileId=25551516#mimetype=image%2Fpng&hasPreview=true)
+![ORCID_Fed.png](ORCID_Fed.png?fileId=25551506#mimetype=image%2Fpng&hasPreview=true)
 
 Finally, as a verification step, you will be required to enter the designated
 point of contact's name. This name must not be shared with anyone outside the
 ATLAS collaboration. It can be found here:
 <https://twiki.cern.ch/twiki/bin/view/Atlas/BNLJupyter>.
 
-![PointofContact.png](PointofContact.png?fileId=25551526#mimetype=image%2Fpng&hasPreview=true)
+![PointofContactFED.png](PointofContactFED.png?fileId=25551526#mimetype=image%2Fpng&hasPreview=true)
 
 Once you submit your account request, you will receive an email from
 RT-RACF-UserAccounts@bnl.gov with subject line starting with "**Lightweight User
