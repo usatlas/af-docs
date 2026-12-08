@@ -42,7 +42,7 @@ contact the appropriate team below:
     [atlas-us-chicago-tier3-admins@cern.ch](mailto:atlas-us-chicago-tier3-admins@cern.ch)
 
     Please
-    [join the e-group](https://e-groups.cern.ch/e-groups/Egroup.do?egroupName=atlas-us-chicago-tier3-admins)
+    [join the e-group](https://groups-portal.web.cern.ch/group/atlas-us-chicago-tier3-users/)
     first.
 
     :simple-mattermost: **Chat:**
@@ -56,7 +56,7 @@ contact the appropriate team below:
     [atlas-us-slac-acf@cern.ch](mailto:atlas-us-slac-acf@cern.ch)
 
     Please
-    [join the e-group](https://e-groups.cern.ch/e-groups/Egroup.do?egroupName=atlas-us-slac-acf)
+    [join the e-group](https://groups-portal.web.cern.ch/group/atlas-us-slac-acf/)
     first.
 
     :simple-mattermost: **Chat:**
