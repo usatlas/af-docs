@@ -162,7 +162,12 @@ can add to your README.
 ## Your files and storage
 
 Your notebook runs as your AF user and starts in your AF home directory,
-`/home/<username>`. Your `/data` directory and `/cvmfs` are also available.
+`/home/<username>`. All of `/data` (your own `/data/<username>`, other users'
+`/data` directories that their permissions let you read, and any
+[project spaces](storage.md#project-space-dataprojects) under `/data/projects`)
+and `/cvmfs` are also available. Other users' home directories are not mounted;
+see
+[Where your directories are visible](storage.md#where-your-directories-are-visible).
 Files saved there persist after your notebook stops; anything saved elsewhere in
 the container is lost.
 

@@ -8,6 +8,9 @@
 | `$data`    | 5 TB  | `/data/$user` | No         | CephFS filesystem, shared to all worker nodes          |
 | `$scratch` | n/a   | `/scratch`    | No         | Ephemeral storage for workloads, local to worker nodes |
 
+Shared group space under `/data/projects/<project>` is also available on
+request; see [Project space](#project-space-dataprojects).
+
 ## Filesystems
 
 The UChicago analysis facility has three filesystems with a clearly defined
@@ -62,6 +65,55 @@ To summarize, please review the following table:
 | `$HOME`    | Code, Logs, Submit files      | Weekly | SSH, Jupyter, Jobs | 100GB         |
 | `$DATA`    | ROOT files, other large files | None   | SSH, Jupyter, Jobs | 5TB           |
 | `$SCRATCH` | Transient job files           | None   | Jobs only          | No quota      |
+
+## Where your directories are visible
+
+`/home/<username>` and `/data/<username>` are your personal areas. They are
+mounted as follows:
+
+| Where                              | `/home`                      | `/data`                                    |
+| ---------------------------------- | ---------------------------- | ------------------------------------------ |
+| Login nodes (SSH)                  | All of `/home`               | All of `/data`, including `/data/projects` |
+| HTCondor batch jobs                | All of `/home`               | All of `/data`, including `/data/projects` |
+| JupyterHub and BinderHub notebooks | Only your `/home/<username>` | All of `/data`, including `/data/projects` |
+
+Everywhere `/data` is mounted, ordinary Unix permissions decide whether you can
+read another user's `/data/<username>` directory. Other users' home directories
+are not mounted in notebooks.
+
+!!! tip "Sharing files with other people"
+
+    If several people need to work on the same files, ask for a
+    [project space](#project-space-dataprojects) rather than opening up the
+    permissions on your own `/data/<username>` directory. A project space has
+    its own group, so access doesn't depend on any one person's directory
+    permissions, and it lets the facility see which data belongs to which
+    project.
+
+## Project space (`/data/projects`)
+
+A project space is a directory under `/data/projects/<project>` on the same
+CephFS filesystem as `/data`, shared by a group of users, for example an
+analysis team or a supervisor and their students. Each project directory is
+owned by a Unix group, `atlas-af.<project>`, and every member of that group can
+read and write it.
+
+Project spaces are available on the login nodes, in HTCondor batch jobs, and in
+JupyterHub and BinderHub notebooks. In a notebook your project group memberships
+are applied when your server starts, so if you were just added to a project,
+restart your notebook server to pick up write access.
+
+Project spaces are **not** backed up, the same as `/data/<username>`.
+
+To request a new project space, or to add or remove members of an existing one,
+[contact the UChicago facility admins](../getting_help.md#facility-specific-support)
+at
+[atlas-us-chicago-tier3-admins@cern.ch](mailto:atlas-us-chicago-tier3-admins@cern.ch).
+Please include:
+
+- the name you'd like for the project,
+- the AF usernames of the people who should have access,
+- roughly how much space you expect to need.
 
 ## LOCALGROUPDISK
 
