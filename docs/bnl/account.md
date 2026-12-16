@@ -51,10 +51,6 @@ You will need to make certain that your CERN account is set up for MFA. See this
 link for further details:
 <https://security.web.cern.ch/recommendations/en/2FA.shtml>
 
-SLAC also has a multi-factor authentication option. You will need to enroll in
-SLAC DUO. Instructions on setting up Two Step Authentication @ SLAC can be here:
-<https://www-internal.slac.stanford.edu/twostep/>
-
 It will typically take one to two business days to get a light-weight BNL
 Federated ID account.
 
