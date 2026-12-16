@@ -45,7 +45,7 @@ Currently Federated accounts from CERN or SLAC are accepted.
 
 If you have an existing SDCC account, you will need to enable MFA for your SDCC
 account by following the procedure described here:
-<https://www.sdcc.bnl.gov/information/unified-multi-factor-authentication>
+<https://docs.sdcc.bnl.gov/access/authentication/unified-mfa/>
 
 You will need to make certain that your CERN account is set up for MFA. See this
 link for further details:
@@ -82,8 +82,8 @@ ORCID as shown below.
 ![ORCID_Fed.png](ORCID_Fed.png?fileId=25551506#mimetype=image%2Fpng&hasPreview=true)
 
 Finally, as a verification step, you will be required to enter the designated
-point of contact's name. This name must not be shared with anyone outside the
-ATLAS collaboration. It can be found here:
+point of contact's name. **This name must not be shared with anyone outside the
+ATLAS collaboration**. It can be found here:
 <https://twiki.cern.ch/twiki/bin/view/Atlas/BNLJupyter>.
 
 ![PointofContactFED.png](PointofContactFED.png?fileId=25551526#mimetype=image%2Fpng&hasPreview=true)
