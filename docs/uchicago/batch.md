@@ -266,7 +266,9 @@ Before you submit many jobs, check that:
 [Where your directories are visible](storage.md#where-your-directories-are-visible)).
 The workers advertise the same `FileSystemDomain` as the submit hosts, so
 HTCondor treats them as sharing your files: a job starts in its submit directory
-on `/home`, and the files listed in `transfer_input_files` are not copied.
+on `/home`, and the files listed in `transfer_input_files` are not copied. This
+is also why submitting from `/data` is refused: the jobs would run in `/data`,
+on CephFS.
 
 Listing a large directory there is still expensive. `condor_submit` checks every
 file in `transfer_input_files` once for every job, and the scheduler waits while
