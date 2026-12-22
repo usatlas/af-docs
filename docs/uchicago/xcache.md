@@ -3,6 +3,13 @@
 UChicago Analysis Facility maintains an XCache server, with 25 x 1.5 TB NVMes
 and 2x25 Gbps NIC.
 
+!!! warning "Read remote data in batch jobs through XCache"
+
+    Batch jobs that read from `MWT2_UC_LOCALGROUPDISK` or other remote storage
+    should go through XCache, especially when many jobs read the same files.
+    Also limit how many of those jobs are in the queue at once with
+    [`max_materialize`](batch.md#limit-how-many-jobs-run-at-once).
+
 Users that want to access remote data of their own on EOS or elsewhere, can
 manually add the prefix `root://xcache.af.uchicago.edu:1094//` to their root
 paths and the prefix `:1094` to their server address, e.g.:
@@ -21,6 +28,32 @@ root://xcache.af.uchicago.edu:1094//root://someserver.org:1094//atlaslocalgroupd
 
 This will make the first access roughly twice slower, but following accesses
 should be much faster and more reliable.
+
+## Using XCache in a file list
+
+For files on `MWT2_UC_LOCALGROUPDISK`, a line in a file list changes from:
+
+```
+root://fax.mwt2.org:1094//atlaslocalgroupdisk/...
+```
+
+to:
+
+```
+root://xcache.af.uchicago.edu:1094//root://fax.mwt2.org:1094//atlaslocalgroupdisk/...
+```
+
+To add the prefix to every such path in `filelist.txt` and write the result to a
+new file, `filelist_xcache.txt`:
+
+```bash
+sed -E 's#(^|[[:space:]])root://fax\.mwt2\.org:1094//#\1root://xcache.af.uchicago.edu:1094//root://fax.mwt2.org:1094//#g' filelist.txt > filelist_xcache.txt
+```
+
+The URL may be anywhere on the line, for example in the last column of a
+FastFrames file list. Lines that already have the prefix, and paths that are not
+on `fax.mwt2.org`, are left as they are. Check the new file, then point your
+configuration at it.
 
 ## High performance caching
 
